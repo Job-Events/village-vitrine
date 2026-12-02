@@ -296,10 +296,10 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
   var villages2027=[
      /* — Tournée du printemps — */
      {city:'Nantes',mois:'Mars',date:'Jeudi 18 mars 2027',venue:'Exponantes',region:'Pays de la Loire',cA:'#E3007B',cB:'#B4005F',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-nantes-2027-5/register',odooLive:true},
-     {city:'Aix-en-Provence',mois:'Mai',date:'Mardi 11 mai 2027',venue:'Casino Pasino',region:'Aix-en-Provence (13090)',cA:'#F8B322',cB:'#D98E00',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-d-aix-en-provence-2027-7/register',odooLive:true},
+     {city:'Aix-en-Provence',mois:'Mai',date:'Mardi 11 mai 2027',venue:'Pasino Grand',region:'Aix-en-Provence (13090)',cA:'#F8B322',cB:'#D98E00',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-d-aix-en-provence-2027-7/register',odooLive:true},
      /* — Tournée de l’automne — */
      {city:'Toulouse',mois:'Septembre',date:'Mardi 14 septembre 2027',venue:'Salle Mermoz',region:'Occitanie',cA:'#FF5A5F',cB:'#c62a3f',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-toulouse-2027-8/register',odooLive:true},
-     {city:'Dijon',mois:'Septembre',date:'Jeudi 30 septembre 2027',venue:'Lieu à confirmer',region:'Bourgogne-Franche-Comté',cA:'#F8B322',cB:'#D98E00',coprod:'',pic:'/img/logo-dijon.webp',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-dijon-2027-9/register',odooLive:true},
+     {city:'Dijon',mois:'Septembre',date:'Jeudi 30 septembre 2027',venue:'Parc des Expositions',region:'Bourgogne-Franche-Comté',cA:'#F8B322',cB:'#D98E00',coprod:'',pic:'/img/logo-dijon.webp',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-dijon-2027-9/register',odooLive:true},
      {city:'Lyon',mois:'Octobre',date:'Mardi 12 & mercredi 13 octobre 2027',venue:'Palais de la Bourse',region:'Auvergne-Rhône-Alpes',cA:'#1C6DA8',cB:'#08324F',coprod:'',pic:'/img/logo-lyon.webp',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-lyon-2027-10/register',odooLive:true}
    ];
   /* ---- État d’un événement calculé depuis sa date (page « Nos Villages » dynamique) ----
@@ -604,7 +604,7 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
   var FRAIS_INSCRIPTION=150;
   var SIM={
     packs:[
-      {id:'p_present',n:'Stand équipé pour 1 professionnel',d:'4 m² · article magazine, page Recruteur sur la plateforme, diffusion des offres, module de communication candidats, annonce réseaux sociaux',price:990,type:'check',def:true},
+      {id:'p_present',n:'Stand équipé pour 1 professionnel',d:'4 m² · sourcing, article dans le magazine, page « Recruteurs » sur la plateforme digitale, diffusion des offres, réception des candidatures, annonce de votre participation',price:990,type:'check',def:true},
       {id:'p_add',n:'Professionnel supplémentaire',d:'+1 pro et +3 m² (mange-debout + 2 tabourets)',price:500,priceLabel:'500 €/pro',type:'qty',max:7,def:1},
       {id:'p_j2',n:'Deuxième jour',d:'+300 € par ville éligible sélectionnée · Lyon',price:300,type:'check'},
       {id:'p_tpe',n:'Pack TPE',d:'Réduction, société de moins de 3 ans',price:-250,type:'check'}
@@ -624,6 +624,7 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
       {id:'o_itw',n:'Interview vidéo le jour J',price:250,type:'check',cat:'salon'},
       {id:'o_atelier',n:'Atelier',d:"Espace privatisé jusqu’à 15 candidats, 30 min · annonce dans le programme · inscriptions en ligne",price:250,type:'check',cat:'salon'},
       {id:'o_conf',n:'Conférence',d:"Jusqu’à 50 candidats · annonce dans le programme · inscriptions en ligne",price:400,type:'check',cat:'salon'},
+      {id:'o_ecran',n:'Écran TV 140 cm',d:'Sur votre stand, le jour du salon',price:350,type:'check',cat:'salon'},
       {id:'o_panier',n:'Paniers repas',d:'Entrée, plat, dessert · viande, poisson ou végétarien · menus variables selon le Village · par personne',price:20,type:'qty',max:30,cat:'salon'},
       {id:'o_semaine',n:'La Semaine des Recruteurs',d:'Recrutement délégué : un recruteur expert sélectionne les candidats pour vous (rencontres J+7, présentiel ou visio)',price:690,type:'check',cat:'prolong'}
     ],
@@ -632,11 +633,11 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
       {id:'duo',n:'Stand 2 professionnels',disc:0,config:'2 professionnels · Pack digital · 2ᵉ jour à Lyon · Frais d’inscription',items:['p_present',['p_add',1],'o_digital','p_j2'],
        desc:'La configuration la plus demandée : 2 professionnels (stand 7 m²), pack digital et frais d’inscription. Prix standard ; les remises volume et early booking 2027 s’appliquent ensuite normalement.'},
       {id:'interim',n:'Pack Intérim',disc:0.25,config:'2 pros (stand +1) · Pack digital · Interview jour J · CV dans votre ATS · 2ᵉ jour à Lyon · Frais d’inscription',items:['p_present',['p_add',1],'o_digital','o_itw','o_ats','p_j2'],
-       desc:'Pour les agences d’emploi & intérim : 2 professionnels, pack digital, interview jour J et envoi des CV dans votre ATS. Remise 25%.'},
-      {id:'formation',n:'Pack Formation',disc:0.25,config:'2 pros (stand +1) · Pack digital · Webinaire · Interview jour J · 2ᵉ jour à Lyon · Frais d’inscription',items:['p_present',['p_add',1],'o_digital','o_web','o_itw','p_j2'],
-       desc:'Pour les organismes de formation : 2 professionnels, pack digital, webinaire et interview jour J. Remise 25%.'},
-      {id:'multi',n:'Pack Multimarques',disc:0.25,config:'3 pros (stand +2) · Pack digital · 3× 1/4 page magazine (inclus) · 3× interview jour J · Webinaire · 2ᵉ jour à Lyon · Frais d’inscription',items:['p_present',['p_add',2],'o_digital','o_web','o_itw','p_j2'],
-       desc:'Pour plusieurs marques d’un même groupe : 3 professionnels, pack digital, 3 quarts de page magazine (inclus au stand), 3 interviews jour J et webinaire. Remise 25%.'}
+       desc:'Pour les agences d’emploi et ETT : 2 professionnels, pack digital, envoi des CV dans votre ATS et interview jour J. Remise 25 %, frais d’inscription compris.'},
+      {id:'formation',n:'Pack Formation',disc:0.25,config:'2 pros (stand +1) · Pack digital · Webinaire · 1/2 page magazine · Interview jour J · 2ᵉ jour à Lyon · Frais d’inscription',items:['p_present',['p_add',1],'o_digital','o_web','o_demi','o_itw','p_j2'],
+       desc:'Pour les écoles et centres de formation : 2 professionnels, pack digital, webinaire, 1/2 page magazine et interview jour J. Remise 25 %, frais d’inscription compris.'},
+      {id:'multi',n:'Pack Multimarques',disc:0.25,config:'3 pros (stand +2) · Pack digital · CV dans votre ATS · Webinaire · 1/2 page magazine · Interview jour J · 2ᵉ jour à Lyon · Frais d’inscription',items:['p_present',['p_add',2],'o_digital','o_ats','o_web','o_demi','o_itw','p_j2'],
+       desc:'Pour les groupes multi-enseignes : 3 professionnels, pack digital, envoi des CV dans votre ATS, webinaire, 1/2 page magazine et interview jour J. Remise 25 %, frais d’inscription compris.'}
     ]
   };
   var CATS=[['dig','Pack digital & visibilité en ligne'],['com',"Communication, magazine de l’événement"],['salon','Sur le salon'],['prolong','Vous ne pouvez pas être présent ?']];
@@ -771,7 +772,7 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
     var remisable=standCost+addCost+tpeCost+optsCost+j2Cost+frais;
     var catalogue=remisable+panierCost;
     /* ---- 2. Réductions ---- */
-    var packAmt=(standCost+addCost+tpeCost+optsCost+j2Cost)*simState.packDisc;
+    var packAmt=(standCost+addCost+tpeCost+optsCost+j2Cost+frais)*simState.packDisc; /* plaquette 2027 : −25 %, frais d’inscription compris */
     var pct=volumePct(nCities,totalCities,early);
     var pctStd=volumePct(nCities,totalCities,false), pctEarly=pct-pctStd;
     var base=remisable-packAmt;
