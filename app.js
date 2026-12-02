@@ -298,9 +298,9 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
      {city:'Nantes',mois:'Mars',date:'Jeudi 18 mars 2027',venue:'Exponantes',region:'Pays de la Loire',cA:'#E3007B',cB:'#B4005F',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-nantes-2027-5/register',odooLive:true},
      {city:'Aix-en-Provence',mois:'Mai',date:'Mardi 11 mai 2027',venue:'Pasino Grand',region:'Aix-en-Provence (13090)',cA:'#F8B322',cB:'#D98E00',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-d-aix-en-provence-2027-7/register',odooLive:true},
      /* — Tournée de l’automne — */
-     {city:'Toulouse',mois:'Septembre',date:'Mardi 14 septembre 2027',venue:'Salle Mermoz',region:'Occitanie',cA:'#FF5A5F',cB:'#c62a3f',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-toulouse-2027-8/register',odooLive:true},
+     {city:'Toulouse',mois:'Septembre',date:'Jeudi 16 septembre 2027',venue:'Salle Mermoz',region:'Occitanie',cA:'#FF5A5F',cB:'#c62a3f',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-toulouse-2027-8/register',odooLive:true},
      {city:'Dijon',mois:'Septembre',date:'Jeudi 30 septembre 2027',venue:'Parc des Expositions',region:'Bourgogne-Franche-Comté',cA:'#F8B322',cB:'#D98E00',coprod:'',pic:'/img/logo-dijon.webp',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-dijon-2027-9/register',odooLive:true},
-     {city:'Lyon',mois:'Octobre',date:'Mardi 12 & mercredi 13 octobre 2027',venue:'Palais de la Bourse',region:'Auvergne-Rhône-Alpes',cA:'#1C6DA8',cB:'#08324F',coprod:'',pic:'/img/logo-lyon.webp',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-lyon-2027-10/register',odooLive:true}
+     {city:'Lyon',mois:'Octobre',date:'Mercredi 13 & jeudi 14 octobre 2027',venue:'Palais de la Bourse',region:'Auvergne-Rhône-Alpes',cA:'#1C6DA8',cB:'#08324F',coprod:'',pic:'/img/logo-lyon.webp',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-lyon-2027-10/register',odooLive:true}
    ];
   /* ---- État d’un événement calculé depuis sa date (page « Nos Villages » dynamique) ----
      La date de fin est déduite du libellé (« 16–17 sept. 2026 » -> 17/09/2026,
@@ -644,10 +644,11 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
   /* Villes proposant un second jour, par tournée */
   var J2_ELIGIBLE={'2026':['Toulouse','Lyon'],'2027':['Lyon']};
   var PARTNER_OFFERS=[
-    {id:'pa_candidats',n:'Espace candidats partenaire',odoo:'VDR 2027 - Espace candidats partenaire'},
-    {id:'pa_conference',n:'Espace conférence partenaire',odoo:'VDR 2027 - Espace conférence partenaire'},
-    {id:'pa_soiree',n:'Partenariat soirée inaugurale',odoo:'VDR 2027 - Partenariat soirée inaugurale'},
-    {id:'pa_visibilite',n:'Partenariat visibilité & Communication',odoo:'VDR 2027 - Partenariat visibilité & Communication'}
+    {id:'pa_central',n:'Espace central 20 m² · conférences, ateliers, animations (sonorisation, écran 165 cm, 20 chaises, mobilier inclus)',p:'5 900 € · Lyon 6 900 €',odoo:'VDR 2027 - Espace central 20 m²'},
+    {id:'pa_sponsor',n:'Sponsor magazine',p:'Nantes, Aix 1 400 € · Toulouse, Dijon 1 600 € · Lyon 1 900 € · tous les événements 4 900 €',odoo:'VDR 2027 - Sponsor magazine'},
+    {id:'pa_cafe_exp',n:'Espace café exposants',p:'2 900 €',odoo:'VDR 2027 - Espace café exposants'},
+    {id:'pa_cafe_cand',n:'Espace café candidats',p:'4 900 €',odoo:'VDR 2027 - Espace café candidats'},
+    {id:'pa_officiel',n:'Partenaire officiel',p:'Sur demande',odoo:'VDR 2027 - Partenaire officiel'}
   ];
   var PARTNER_CITIES=['Nantes','Aix-en-Provence','Toulouse','Dijon','Lyon'];
   /* Professionnel supplémentaire : tarif dégressif par rang de pro sur le stand (HT, par Village) */
@@ -691,17 +692,17 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
       computeSim();});});
     var ea=document.getElementById('d-early'), line=document.getElementById('line-early');
     if(ea && line){
-      /* Early booking : coché d’office jusqu’au 31/12/2026 inclus, puis affiché mais grisé et non cochable */
+      /* Early booking : coché d’office jusqu’au 23/12/2026 inclus, puis affiché mais grisé et non cochable */
       var open=simState.year==='2027'&&earlyOpen();
       ea.checked=open;
       ea.disabled=!open;
       line.style.opacity=open?'1':'.5';
-      line.title=open?'':'Offre early booking terminée le 31/12/2026';
+      line.title=open?'':'Offre early booking terminée le 23/12/2026';
       var en=document.getElementById('early-note');
-      if(en)en.textContent=open?'Early booking, jusqu’au 31/12/2026 · Tournée 2027':'Offre terminée le 31/12/2026';
+      if(en)en.textContent=open?'Early booking, jusqu’au 23/12/2026 · Tournée 2027':'Offre terminée le 23/12/2026';
     }
   }
-  var EARLY_END=new Date(2026,11,31,23,59,59);
+  var EARLY_END=new Date(2026,11,23,23,59,59);
   function earlyOpen(){return Date.now()<=EARLY_END.getTime();}
   function packFlipHTML(idx,title,config){
     return '<button class="pack-flip" data-pack="'+idx+'" aria-label="'+title+'"><span class="pf-inner">'
@@ -710,7 +711,7 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
       +'</span></button>';
   }
   function partnerLineHTML(it){
-    return '<div class="sim-line"><label><input type="checkbox" data-pid="'+it.id+'"> <span>'+it.n+'</span></label><span class="price pa-price" style="font-weight:600;color:var(--rose-txt,#C3006A)">Contactez-nous</span></div>';
+    return '<div class="sim-line"><label><input type="checkbox" data-pid="'+it.id+'"> <span>'+it.n+'</span></label><span class="price pa-price" style="font-weight:600;color:var(--rose-txt,#C3006A)">'+(it.p||'Contactez-nous')+'</span></div>';
   }
   function updatePartnerCities(){
     var any=document.querySelectorAll('#sim-partner input[data-pid]:checked').length>0;
@@ -740,15 +741,18 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
     computeSim();
   })();
   function val(id){var e=document.querySelector('#page-simulateur [data-id="'+id+'"]');if(!e)return 0;return e.type==='checkbox'?(e.checked?1:0):(parseInt(e.value)||0);}
-  /* Remises 2027, alignées sur les listes de prix Odoo :
-     standard   1 salon 0 %, 2 salons 10 %, 3 ou 4 salons 15 %, tournée complète 20 %
-     early book 1 salon 10 %, 2 salons 15 %, 3 ou 4 salons 20 %, tournée complète 30 %
-     Elles s’appliquent au stand, aux options, au deuxième jour et aux frais d’inscription ;
-     jamais aux paniers repas. La remise d’un pack conseillé s’applique avant. */
+  /* Remises 2027 (plaquette finale, alignées sur les listes de prix Odoo) :
+     multisalons  1 salon 0 %, 2 salons 10 %, 3 ou 4 salons 15 %
+     early booking (jusqu’au 23/12/2026) 1 salon 10 %, 2 salons 15 %, 3 salons et plus 20 %,
+       frais d’inscription offerts
+     forfait tournée complète 20 %, frais d’inscription offerts, toute l’année
+     Remises non cumulables : un pack conseillé (−25 %, frais compris) exclut les autres remises.
+     Jamais de remise sur les paniers repas. */
   function volumePct(n,total,early){
     if(n<=0)return 0;
     var full=total>0&&n>=total;
-    if(early)return full?0.30:(n>=3?0.20:(n===2?0.15:0.10));
+    if(full)return 0.20;
+    if(early)return n>=3?0.20:(n===2?0.15:0.10);
     return full?0.20:(n>=3?0.15:(n===2?0.10:0));
   }
   function computeSim(){
@@ -769,15 +773,18 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
     var frais=val('p_present')?FRAIS_INSCRIPTION:0;
     var panierQty=val('o_panier'), panierCost=20*panierQty*N;
     var standCost=standUnit*N, addCost=addUnit*N, tpeCost=tpeUnit*N, optsCost=optsUnit*N;
-    var remisable=standCost+addCost+tpeCost+optsCost+j2Cost+frais;
-    var catalogue=remisable+panierCost;
+    var fullT=totalCities>0&&nCities>=totalCities;
+    var fraisOffert=(!simState.packDisc)&&frais>0&&(early||fullT);
+    var remisable=standCost+addCost+tpeCost+optsCost+j2Cost+(fraisOffert?0:frais);
+    var catalogue=standCost+addCost+tpeCost+optsCost+j2Cost+frais+panierCost;
     /* ---- 2. Réductions ---- */
     var packAmt=(standCost+addCost+tpeCost+optsCost+j2Cost+frais)*simState.packDisc; /* plaquette 2027 : −25 %, frais d’inscription compris */
-    var pct=volumePct(nCities,totalCities,early);
-    var pctStd=volumePct(nCities,totalCities,false), pctEarly=pct-pctStd;
+    var pct=simState.packDisc?0:volumePct(nCities,totalCities,early);
+    var pctStd=simState.packDisc?0:volumePct(nCities,totalCities,false), pctEarly=pct-pctStd;
+    var fraisAmt=fraisOffert?frais:0;
     var base=remisable-packAmt;
     var volAmt=base*pctStd, earlyAmt=base*pctEarly;
-    var propose=catalogue-packAmt-volAmt-earlyAmt;
+    var propose=catalogue-packAmt-volAmt-earlyAmt-fraisAmt;
     simState.lastHT=propose;simState.lastN=N;
     var full=totalCities>0&&nCities>=totalCities;
     var volLabel=full?'Remise forfait tournée complète':('Remise '+nCities+' salons');
@@ -801,12 +808,13 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
     if(panierCost)rows+=R('Paniers repas'+sx+'hors remise</small>',panierQty+' \u00d7 20 € \u00d7 '+nS,euro(panierCost));
     if(frais)rows+=R('Frais d’inscription','150 € \u00d7 1',euro(frais));
     rows+=R('Sous-total','',euro(catalogue),'sub');
-    if(packAmt>0||volAmt>0||earlyAmt>0){
+    if(packAmt>0||volAmt>0||earlyAmt>0||fraisAmt>0){
       rows+='<div class="sim-subhead">Réductions</div>';
       if(packAmt>0)rows+=R(simState.packName||'Pack','−'+Math.round(simState.packDisc*100)+' %','−'+euro(packAmt),'disc');
       if(volAmt>0)rows+=R(volLabel,'−'+Math.round(pctStd*100)+' %','−'+euro(volAmt),'disc');
-      if(earlyAmt>0)rows+=R('Early booking'+sx+'avant le 31/12/2026</small>','−'+Math.round(pctEarly*100)+' %','−'+euro(earlyAmt),'disc');
-      rows+=R('Total des réductions','','−'+euro(packAmt+volAmt+earlyAmt),'disc sub');
+      if(earlyAmt>0)rows+=R('Early booking'+sx+'avant le 23/12/2026</small>','−'+Math.round(pctEarly*100)+' %','−'+euro(earlyAmt),'disc');
+      if(fraisAmt>0)rows+=R('Frais d’inscription offerts'+sx+(fullT?'forfait tournée':'early booking')+'</small>','','−'+euro(fraisAmt),'disc');
+      rows+=R('Total des réductions','','−'+euro(packAmt+volAmt+earlyAmt+fraisAmt),'disc sub');
     }
     var _pSel=[].slice.call(document.querySelectorAll('#sim-partner input[data-pid]:checked'));
     var partnerNote='';
