@@ -295,12 +295,12 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
      odooLive:false : le bouton renvoie alors vers le formulaire de demande. */
   var villages2027=[
      /* — Tournée du printemps — */
-     {city:'Nantes',mois:'Mars',date:'Jeudi 18 mars 2027',venue:'Exponantes',region:'Pays de la Loire',cA:'#E3007B',cB:'#B4005F',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-nantes-2027-5/register',odooLive:true},
-     {city:'Aix-en-Provence',mois:'Mai',date:'Mardi 11 mai 2027',venue:'Pasino Grand',region:'Aix-en-Provence (13090)',cA:'#F8B322',cB:'#D98E00',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-d-aix-en-provence-2027-7/register',odooLive:true},
+     {city:'Nantes',mois:'Mars',date:'Jeudi 18 mars 2027',venue:'Exponantes',region:'Pays de la Loire',cA:'#E3007B',cB:'#B4005F',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-nantes-2027-5/register',odooLive:true,count:'≈ 1 600 candidats'},
+     {city:'Aix-en-Provence',mois:'Mai',date:'Mardi 11 mai 2027',venue:'Pasino Grand',region:'Aix-en-Provence (13090)',cA:'#F8B322',cB:'#D98E00',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-d-aix-en-provence-2027-7/register',odooLive:true,count:'≈ 1 300 candidats'},
      /* — Tournée de l’automne — */
-     {city:'Toulouse',mois:'Septembre',date:'Jeudi 16 septembre 2027',venue:'Salle Mermoz',region:'Occitanie',cA:'#FF5A5F',cB:'#c62a3f',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-toulouse-2027-8/register',odooLive:true},
-     {city:'Dijon',mois:'Septembre',date:'Jeudi 30 septembre 2027',venue:'Parc des Expositions',region:'Bourgogne-Franche-Comté',cA:'#F8B322',cB:'#D98E00',coprod:'',pic:'/img/logo-dijon.webp',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-dijon-2027-9/register',odooLive:true},
-     {city:'Lyon',mois:'Octobre',date:'Mercredi 13 & jeudi 14 octobre 2027',venue:'Palais de la Bourse',region:'Auvergne-Rhône-Alpes',cA:'#1C6DA8',cB:'#08324F',coprod:'',pic:'/img/logo-lyon.webp',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-lyon-2027-10/register',odooLive:true}
+     {city:'Toulouse',mois:'Septembre',date:'Jeudi 16 septembre 2027',venue:'Salle Mermoz',region:'Occitanie',cA:'#FF5A5F',cB:'#c62a3f',coprod:'',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-toulouse-2027-8/register',odooLive:true,count:'≈ 1 700 candidats'},
+     {city:'Dijon',mois:'Septembre',date:'Jeudi 30 septembre 2027',venue:'Parc des Expositions',region:'Bourgogne-Franche-Comté',cA:'#F8B322',cB:'#D98E00',coprod:'',pic:'/img/logo-dijon.webp',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-dijon-2027-9/register',odooLive:true,count:'≈ 1 600 candidats'},
+     {city:'Lyon',mois:'Octobre',date:'Mercredi 13 & jeudi 14 octobre 2027',venue:'Palais de la Bourse',region:'Auvergne-Rhône-Alpes',cA:'#1C6DA8',cB:'#08324F',coprod:'',pic:'/img/logo-lyon.webp',odoo:'https://jobevents.odoo.com/event/le-village-des-recruteurs-de-lyon-2027-10/register',odooLive:true,count:'≈ 3 500 candidats'}
    ];
   /* ---- État d’un événement calculé depuis sa date (page « Nos Villages » dynamique) ----
      La date de fin est déduite du libellé (« 16–17 sept. 2026 » -> 17/09/2026,
@@ -396,7 +396,7 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
     else{cand='<span class="nv-closed">\u00c9v\u00e9nement cl\u00f4tur\u00e9</span>';}
     return cand+expo;
   }
-  function nvMeta(v,up){if(up)return v.coprod?('\uD83E\uDD1D '+v.coprod):'Programmation en cours \u00b7 pr\u00e9-inscriptions';return v.count?('\uD83D\uDC65 '+v.count):'';}
+  function nvMeta(v,up){if(up)return v.coprod?('\uD83E\uDD1D '+v.coprod):(v.count?('\uD83D\uDC65 '+v.count+' attendus'):'Programmation en cours \u00b7 pr\u00e9-inscriptions');return v.count?('\uD83D\uDC65 '+v.count):'';}
   function nvCard(v){
     var up=nvStatut(v)==='avenir'; var venue=v.venue?v.venue:'Lieu \u00e0 venir';
     return '<article class="nv-card '+(nvStatut(v)==='cloture'?'past':'')+' '+(up?'soon':'')+'" data-city="'+nvSlug(v.city)+'" style="--ac:'+v.cA+';--ac-txt:'+ct(v.cA)+'">'
@@ -583,7 +583,7 @@ var LOGOS = {"village": "/img/logo-village.webp", "jobevents": "/img/logo-jobeve
       ['Comment devenir exposant ?','Contactez Job Events via le formulaire « Exposer ». Nous vous envoyons le dossier complet (formats de stand, tarifs, dates) et convenons d’un échange.'],
       ['Combien coûte un stand ?','Le stand privatif au Village démarre à <b>990 € HT</b>. En option ou en autonome, <b>La Semaine des Recruteurs</b>, un recruteur expert qui recrute pour vous, démarre à <b>690 € HT</b>.'],
       ['Qu’est-ce qui est inclus ?','Un stand privatif toute la journée, l’accès à la <b>CVthèque</b>, la pré-qualification des candidats via Matching Square, la communication autour de l’événement et la mise en relation ciblée, Job Events orchestre toute la logistique.'],
-      ['Combien de candidats vais-je rencontrer ?','Entre <b>2 000 et 5 000 candidats pré-inscrits</b> par ville, et en moyenne <b>15 à 40 candidats qualifiés</b> rencontrés par exposant et par édition.'],
+      ['Combien de candidats vais-je rencontrer ?','En 2027, entre <b>1 300 et 3 500 candidats attendus</b> par ville (Aix 1 300, Nantes et Dijon 1 600, Toulouse 1 700, Lyon 3 500), et en moyenne <b>15 à 40 candidats qualifiés</b> rencontrés par exposant et par édition.'],
       ['Les candidats sont-ils qualifiés ?','Oui : le public est pré-orienté et pré-qualifié par l’IA de Matching Square. 60 % des participants s’inscrivent à l’avance et arrivent préparés.'],
       ['Puis-je choisir mon pôle ?','Oui. Les exposants sont regroupés par pôle (intérim, distribution, transport &amp; logistique, industrie, défense &amp; secteur public, santé, entrepreneuriat, formation, partenaires) pour une meilleure visibilité.'],
       ['Ai-je un retour sur investissement mesurable ?','Oui. Matching Square fournit un <b>suivi en temps réel</b> des rendez-vous et un bilan chiffré après l’événement, un ROI concret, pas des promesses.'],
